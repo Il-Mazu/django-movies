@@ -4,6 +4,13 @@ from django.db import models
 USER = get_user_model()
 
 
+class StreamingChannel(models.Model):
+    name = models.CharField(max_length=250)
+
+    def __str__(self):
+        return self.name
+
+
 class Movie(models.Model):
     title = models.CharField(max_length=250)
     subtitle = models.CharField(max_length=250, null=True, blank=True)
@@ -14,6 +21,12 @@ class Movie(models.Model):
         on_delete=models.PROTECT,
         default=None,
         null=True,
+    )
+    streaming_channel = models.ForeignKey(
+        StreamingChannel,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
     )
 
     def __str__(self):
