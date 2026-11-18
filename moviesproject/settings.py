@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
+    'drf_spectacular',
     'movies',
 ]
 
@@ -150,6 +151,13 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.SessionAuthentication',
         'rest_framework.authentication.TokenAuthentication',
     ],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Movie Project API',
+    'DESCRIPTION': 'API per la gestione di film e canali streaming',
+    'VERSION': '0.0.1',
 }
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
