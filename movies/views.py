@@ -1,4 +1,4 @@
-from rest_framework import viewsets
+from rest_framework import permissions, viewsets
 
 from movies.models import Movie, StreamingChannel
 from movies.permissions import IsAdminOrReadOnly, IsOwnerOrReadOnly
@@ -8,7 +8,7 @@ from movies.serializers import MovieSerializer, StreamingChannelSerializer
 class MovieViewSet(viewsets.ModelViewSet):
     queryset = Movie.objects.all()
     serializer_class = MovieSerializer
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [permissions.IsAuthenticated, IsOwnerOrReadOnly]
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
@@ -17,4 +17,4 @@ class MovieViewSet(viewsets.ModelViewSet):
 class StreamingChannelViewSet(viewsets.ModelViewSet):
     queryset = StreamingChannel.objects.all()
     serializer_class = StreamingChannelSerializer
-    permission_classes = [IsAdminOrReadOnly]
+    permission_classes = [permissions.IsAuthenticated, IsAdminOrReadOnly]
